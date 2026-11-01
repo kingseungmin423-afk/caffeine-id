@@ -1,5 +1,11 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/item/:id", "destination": "/item/:id.html" },
+    { "source": "/category/:name", "destination": "/category/:name.html" },
+    { "source": "/category", "destination": "/category.html" },
+    { "source": "/info", "destination": "/info.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/sw.js",

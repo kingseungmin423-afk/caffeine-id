@@ -8,6 +8,8 @@ import dbData from './src/data/db.json'
 import { CATEGORIES } from './src/data/categories'
 import { SITE_URL } from './src/config/site'
 import { copy } from './src/copy'
+import { prerender } from './scripts/prerender'
+import type { Item } from './src/data/db'
 
 // 앱 정보(manifest)의 색은 피그마 토큰에서 (npm run tokens가 만든 값)
 const tokens = tokenValues as Record<string, string | number>
@@ -79,6 +81,11 @@ function seo(): Plugin {
       ico.writeUInt32LE(png.length, 14); ico.writeUInt32LE(22, 18)
       this.emitFile({ type: 'asset', fileName: 'favicon.ico', source: Buffer.concat([ico, png]) })
     },
+    // 파일을 다 쓴 뒤: 주소마다 제목·본문을 넣은 HTML (scripts/prerender.ts)
+    writeBundle(options) {
+      const n = prerender(options.dir ?? 'dist', (dbData as { items: Item[] }).items)
+      console.log(`  미리 만든 페이지 ${n}개`)
+    },
   }
 }
 
@@ -136,8 +143,8 @@ export default defineConfig(({ mode }) => {
       workbox: {
         // 앱 화면·음식 DB·사진·글꼴을 처음 방문 때 모두 받아 두어 오프라인에서도 조회된다
         globPatterns: ['**/*.{js,css,html,woff2,webp,png,svg}'],
-        // 링크 공유 미리보기 이미지는 앱에서 쓰지 않으니 받아 두지 않는다
-        globIgnores: ['og-image.png'],
+        // 링크 공유 미리보기 이미지와 검색엔진용 미리 만든 페이지(1,600여 개)는 앱에서 쓰지 않으니 받아 두지 않는다
+        globIgnores: ['og-image.png', 'item/**', 'category/**', 'category.html', 'info.html'],
         // Pretendard 글꼴 파일이 2MB라 기본 한도(2MB)를 넘는다
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         // /item/… 같은 주소로 바로 열어도 오프라인에서 앱이 뜬다

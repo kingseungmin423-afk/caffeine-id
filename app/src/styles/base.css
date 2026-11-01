@@ -56,3 +56,11 @@ html[data-frame] #root {
 html[data-frame] body {
   background: var(--color-gray-200);
 }
+
+/* 검색엔진용으로 미리 만든 글(scripts/prerender.ts). 앱이 뜨기 전 잠깐만 보이고 곧 앱 화면으로 바뀐다 */
+.prerender {
+  max-width: var(--m-screen-main-w);
+  margin: 0 auto;
+  padding: var(--space-24);
+  color: var(--text-primary);
+}

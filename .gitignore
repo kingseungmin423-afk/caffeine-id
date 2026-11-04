@@ -24,3 +24,6 @@ Thumbs.db
 # 토스 미니앱 빌드 결과 (npm run build:toss)
 dist-toss/
 *.ait
+
+# 토스 콘솔에 직접 올리는 파일 모음 (로컬 전용)
+토스 업로드*/

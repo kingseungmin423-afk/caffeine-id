@@ -79,10 +79,20 @@ export const copy = {
     category: { title: '분류별 카페인', description: '탄산음료, 에너지음료, 커피, 차, 빙과류, 과자류, 초콜릿, 약 8가지 분류로 숨은 카페인을 찾아보세요.' },
     categoryDetail: (c: string) => ({ title: `${c} 카페인 함량`, description: `${c}의 카페인 함량을 신분증 카드로 한눈에 비교해 보세요.` }),
     search: (q: string) => ({ title: q ? `'${q}' 카페인 검색` : '카페인 검색', description: '음식 이름으로 카페인 함량을 찾아보세요. 띄어쓰기나 줄임말도 찾아줘요.' }),
-    item: (name: string, mg: string, cups: string) => ({
-      title: `${name} 카페인 ${mg}`,
-      description: `${name}에는 카페인 ${mg}이 들어 있어요. 전문점 커피(132mg) 기준 ${cups}잔, 하루 권고량(성인 400mg)과 비교해 보세요.`,
-    }),
+    /** 음식 페이지. 검색 결과 제목에 답(숫자)을 다 넣으면 클릭하지 않아서(2026-11-04 Search Console: 노출 대비 클릭 0),
+     *  제목은 궁금증(커피 몇 잔?)으로, 숫자와 비교 안내는 설명에. heading = 화면·본문 큰 제목(사실만) */
+    item: (name: string, mg: string, cups: string) =>
+      mg === '0mg'
+        ? {
+            title: `${name} 카페인 있을까? 함량 확인`,
+            description: `${name}에는 카페인이 들어 있지 않아요(0mg). 이름이 비슷한 음료와 카페인을 비교하고, 숨은 카페인이 있는 음식도 찾아보세요.`,
+            heading: `${name} 카페인 0mg`,
+          }
+        : {
+            title: `${name} 카페인 함량 — 커피 몇 잔일까?`,
+            description: `${name}의 카페인은 ${mg}. 전문점 아메리카노(132mg) 몇 잔과 같은지, 하루 권고량(성인 400mg)의 몇 %인지 확인하고 비슷한 음료와 비교해 보세요.`,
+            heading: `${name} 카페인 ${mg} · 커피 ${cups}잔`,
+          },
     estimate: (q: string) => ({ title: `'${q}' 카페인 추정`, description: `'${q}'와 비슷한 음식의 기록으로 카페인 범위를 추정했어요.` }),
     report: { title: '음식 등록 신청', description: '찾는 음식이 없으면 이름과 사진으로 카페인 신원 등록을 신청해 주세요.' },
     info: { title: '발급 규정', description: '카페인 정보의 데이터 기준(식약처 등)과 판정 방법, 사진 출처를 안내해요.' },

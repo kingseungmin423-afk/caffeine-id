@@ -75,7 +75,7 @@ export function prerender(outDir: string, items: Item[]) {
     ]
     pages.push({
       path: `/item/${i.id}`, file: `item/${i.id}.html`, title: m.title + copy.seo.titleSuffix, description: m.description,
-      body: `<h1>${esc(m.title)}</h1><p>${esc(m.description)}</p><dl>${rows
+      body: `<h1>${esc(m.heading)}</h1><p>${esc(m.description)}</p><dl>${rows
         .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
         .join('')}</dl>${i.app ? `<p><a href="${href(`/category/${i.app}`)}">${esc(copy.seo.categoryDetail(i.app).title)}</a></p>` : ''}<p><a href="/">${esc(copy.appName)}</a></p>`,
     })

@@ -77,7 +77,16 @@ export const copy = {
       description: '음식 이름을 검색하면 카페인 함량, 커피 몇 잔과 같은지, 하루 권고량(성인 400mg) 대비 비율을 신분증 카드로 보여줘요. 커피·차·탄산음료·초콜릿·약 등 음식 1,600여 개.',
     },
     category: { title: '분류별 카페인', description: '탄산음료, 에너지음료, 커피, 차, 빙과류, 과자류, 초콜릿, 약 8가지 분류로 숨은 카페인을 찾아보세요.' },
-    categoryDetail: (c: string) => ({ title: `${c} 카페인 함량`, description: `${c}의 카페인 함량을 신분증 카드로 한눈에 비교해 보세요.` }),
+    categoryDetail: (c: string) => ({ title: `${c} 카페인 순위 · 함량 비교`, description: `${c}의 카페인 함량을 많은 순 TOP 10과 신분증 카드로 한눈에 비교해 보세요.` }),
+    /** 검색엔진용으로 미리 만든 페이지(scripts/prerender.ts)에만 들어가는 글 */
+    page: {
+      rank: (c: string, n: number, r: number) => `${c} ${n}개 중 카페인이 ${r}번째로 많아요.`,
+      rankZero: (c: string) => `${c} 중 카페인이 들어 있지 않은 음식이에요.`,
+      vsCoffee: (p: string) => `전문점 아메리카노 한 잔(132mg)의 ${p} 정도예요.`,
+      similar: '카페인이 비슷한 음식',
+      top: (c: string) => `${c} 카페인 많은 순 TOP 10`,
+      all: (c: string, n: number) => `${c} 전체 ${n}개 (가나다순)`,
+    },
     search: (q: string) => ({ title: q ? `'${q}' 카페인 검색` : '카페인 검색', description: '음식 이름으로 카페인 함량을 찾아보세요. 띄어쓰기나 줄임말도 찾아줘요.' }),
     /** 음식 페이지. 검색 결과 제목에 답(숫자)을 다 넣으면 클릭하지 않아서(2026-11-04 Search Console: 노출 대비 클릭 0),
      *  제목은 궁금증(커피 몇 잔?)으로, 숫자와 비교 안내는 설명에. heading = 화면·본문 큰 제목(사실만) */

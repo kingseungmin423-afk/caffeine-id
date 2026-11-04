@@ -17,6 +17,7 @@
 - 제보(08) 6단계 코드 완료: `store/reports.ts`(IndexedDB 보관함 → Supabase REST로 글 넣고 사진 올림, 오프라인·실패면 보관했다가 연결/앱 시작 때 자동 전송, 사진은 긴 변 1280으로 다시 저장해 EXIF 제거, 기기 하루 5건, 숨은 칸·2.5초 미만 제출은 봇으로 버림), 기준값 `config/report.ts`, 서버 `app/supabase/schema.sql`(익명 insert만, IP 해시로 1시간 5건·전체 1분 30건, 비공개 사진 통 2MB), 준비 안내 `app/supabase/README.md`. 키는 `app/.env.local`(`.env.example` 참고)·Vercel 환경 변수. 2026-10-28 실제 프로젝트(`ypkzddafxcxumgamozsa`) 연결·전송 확인 완료 (익명 읽기·덮어쓰기·모르는 번호 사진 모두 막힘). 배포 때 Vercel 환경 변수에도 같은 두 값 필요.
 - 북마크(2026-10-31 사용자 요청, 피그마에 없음): 05 결과 상단 오른쪽(뒤로가기와 좌우 대칭) 버튼으로 켜고 끔, 기기 저장 `store/bookmarks.ts`. 02-2에서는 정렬과 상관없이 맨 위 + 카드 제목 줄 오른쪽에 작은 표시. 아이콘은 피그마 Components v2 `icon/bookmark`(`85:1785`)·`icon/bookmark-fill`(`85:1790`) → `npm run icons`.
 - 02-2 정렬(2026-10-31 사용자 요청): '가나다순' 글자를 누를 때마다 가나다순 ↔ 많이 찾는 순. 많이 찾는 순 = 전체 사용자 조회 수(Supabase `item_views` + `record_view` 함수, `app/supabase/item-views.sql`, 익명 숫자만·같은 접속 주소는 음식마다 하루 1번). 앱 `store/views.ts`(결과 화면에서 보냄, 분류 상세에서 받아 옴), 연결 공통 `store/supabase.ts`. 서버에 연결 안 되면 가나다순으로 대신.
+- 분류 아이콘(CategoryIcon `1:3672`)은 2026-11-04 통일안 반영: 32 격자·약 24 크기, 채운 실루엣, 부품 간격 1.6, 비움 디테일 2, 둥근 모서리. 비교판은 피그마 '수정 제안 (2026-11-04, 적용 완료)' 구역.
 - 사진 없는 음식의 대체 일러스트는 만들지 않기로 함(사용자 결정, 2026-10-28) → 사진 없으면 기존 '?' 카드. 출시 전 사진 출처 재검사는 Node판 `node data/scripts/review_photos.mjs`(review_photos.py와 같은 점검 + 앱 표기 대조)로 2026-10-31 실행: 98장 모두 문제 없음 → `assets/photos/license_review.csv`.
 
 ## 절대 규칙
@@ -78,7 +79,7 @@
 - 조건: 온보딩 완료 또는 첫 검색 후, 닫으면 7일간 안 띄움, 설치된 앱(standalone)에서는 안 띄움
 
 ## 사용자가 나중에 줄 것
-- 설치 팝업 디자인, 아이폰 안내 그림. **앱 아이콘·로고는 확정(2026-10-30): 피그마 `AppIcon/A2 신분증 (확정)`(`77:1728`)** → SVG로 내보낸 `app/design/logo/app-icon.svg`를 `npm run app-icons`가 `public/icons/*`(PWA·토스 빌드 공통)와 `design/logo/toss-logo-600.png`(앱인토스 콘솔 앱 로고·다크모드 로고 600×600)로 만든다. 로고를 바꾸면 SVG만 다시 내보내고 스크립트를 다시 돌린다.
+- 설치 팝업 디자인, 아이폰 안내 그림. **앱 아이콘·로고는 확정: 피그마 `AppIcon/A3 신분증 (확정)`(`129:1842`, 2026-11-04 A2의 시각 중심 보정: 카드 묶음 오른쪽 16·위 6. 이전 A2는 `77:1728`)** → SVG로 내보낸 `app/design/logo/app-icon.svg`를 `npm run app-icons`가 `public/icons/*`(PWA·토스 빌드 공통)와 `design/logo/toss-logo-600.png`(앱인토스 콘솔 앱 로고·다크모드 로고 600×600)로 만든다. 로고를 바꾸면 SVG만 다시 내보내고 스크립트를 다시 돌린다.
 - Supabase 프로젝트 생성·키
 
 ## 개발 순서

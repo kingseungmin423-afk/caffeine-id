@@ -4,7 +4,6 @@
   justify-content: center;
   flex: none;
   background: var(--bg-subtle);
-  color: var(--icon-primary);
 }
 
 .L {
@@ -13,12 +12,12 @@
   border-radius: var(--radius-12);
 }
 .L .icon {
-  width: var(--m-categorythumb-l-categoryicon-w);
-  height: var(--m-categorythumb-l-categoryicon-h);
+  width: var(--m-categorythumb-l-categoryicon3d-w);
+  height: var(--m-categorythumb-l-categoryicon3d-h);
 }
 .M .icon {
-  width: var(--m-categorythumb-m-categoryicon-w);
-  height: var(--m-categorythumb-m-categoryicon-h);
+  width: var(--m-categorythumb-m-categoryicon3d-w);
+  height: var(--m-categorythumb-m-categoryicon3d-h);
 }
 
 /* 피그마에서 L을 44로 줄인 인스턴스라 모서리가 radius/12가 아닌 7.86 */

@@ -12,6 +12,7 @@
     "icons": "node scripts/build-icons.mjs",
     "photos": "node scripts/build-photos.mjs",
     "app-icons": "node scripts/build-app-icons.mjs",
+    "category-3d": "node scripts/build-category-3d.mjs",
     "db": "node scripts/build-db.mjs",
     "build:toss": "tsc -b && vite build --mode toss && ait build",
     "dev:toss": "vite --mode toss --port 3000",

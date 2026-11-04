@@ -71,10 +71,10 @@ CategoryThumb|Size=L||w=56
 CategoryThumb|Size=M||w=44
 CategoryThumb|Size=L||h=56
 CategoryThumb|Size=M||h=44
-CategoryThumb|Size=L|CategoryIcon|w=32
-CategoryThumb|Size=M|CategoryIcon|w=25.14
-CategoryThumb|Size=L|CategoryIcon|h=32
-CategoryThumb|Size=M|CategoryIcon|h=25.14
+CategoryThumb|Size=L|CategoryIcon3D|w=30
+CategoryThumb|Size=M|CategoryIcon3D|w=30
+CategoryThumb|Size=L|CategoryIcon3D|h=30
+CategoryThumb|Size=M|CategoryIcon3D|h=30
 CategoryThumb|||radius=7.86
 FoodRow|||w=327
 FoodRow|||h=80

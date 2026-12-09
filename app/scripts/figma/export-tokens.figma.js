@@ -9,10 +9,12 @@ const hex = (c) => {
 };
 const varName = async (id) => (await figma.variables.getVariableByIdAsync(id)).name;
 
-// 1) 변수 컬렉션 (모드는 컬렉션마다 1개)
+// 1) 변수 컬렉션. 앱에 쓰는 색 모드: 이 이름의 모드가 있으면 그것, 없으면 첫 모드.
+//    2026-12 메인 컬러를 남색 → 'A 파스텔 블루'로 바꿈 (Atomic·Semantic에 모드 추가, 기본 모드는 확정본 남색 그대로)
+const APP_MODE = 'A 파스텔 블루';
 const collections = {};
 for (const c of await figma.variables.getLocalVariableCollectionsAsync()) {
-  const mode = c.modes[0].modeId;
+  const mode = (c.modes.find((m) => m.name === APP_MODE) || c.modes[0]).modeId;
   const vars = {};
   for (const id of c.variableIds) {
     const v = await figma.variables.getVariableByIdAsync(id);

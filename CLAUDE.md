@@ -35,7 +35,8 @@
   - 프로토타입: 카테고리·더보기 → 02-2 (Smart Animate 0.25s), 카드 클릭 → flip(0.16s → 0.2s Smart Animate) → 반대면, 뒤로가기 버튼
   - 변수 컬렉션: **Atomic**(색 107개, 계열별 100~900 + 기존 중간 단계, 투명도 색 `alpha/*`), **Semantic**(색 50개, Atomic 참조: `bg/*`, `text/*`, `border/*`, `icon/*`, `accent/gold`, `status/*`), **Layout**(`space/0~48`, `radius/2~30`, `radius/full`), **Typography**(`font/family`=Pretendard, `font/size/*`, `font/weight/*`)
   - 텍스트 스타일 40개: `Display/31 ExtraBold`, `Body/13 Regular` 형식. 줄 간격 150%, 자간 -2% (일부 `· 125%`, `· Auto` 변형)
-  - 밝은 화면 배경 `bg/canvas`(#F4F2EF), 어두운 화면 배경 `bg/inverse`(#1F2A44)
+  - 밝은 화면 배경 `bg/canvas`(#F4F2EF), 어두운 화면 배경 `bg/inverse`(#1F2A44) — 확정본 기본 모드 값
+  - **2026-12 메인 컬러 변경 (사용자 요청): 남색 → 파스텔 하늘색 `#A7C7E7`.** Atomic·Semantic에 모드 'A 파스텔 블루'를 추가(남색 계열 전체 + 글자 `#1E3550`, 밝은 배경 `#F5F8FB`, inverse 글자·아이콘을 진한 색으로). 기본 모드(확정본 남색)는 그대로, '최신 화면' 페이지만 이 모드 지정. 앱은 `export-tokens.figma.js`의 `APP_MODE`로 이 모드 값을 뽑음. 토스 내비게이션 바 글자색은 배경 밝기로 판단(`toss/bridge.ts`). 앱 아이콘·og-image·스토어 스크린샷은 아직 남색
   - 앱 기준 폭 375px. 상태바·홈 인디케이터는 구현하지 않는다.
 - 예전 와이어프레임 파일: `dqSkRlzGjxi2ecpUy1hHLV` (A/B 시안, 일러스트 페이지) — 참고용
 

@@ -1,26 +1,26 @@
 /* 자동 생성 파일 — 직접 수정 금지.
- * 원본: 피그마 2UocI4QnNWt4WWg6w0cVn4 / 시안 찐 확정(1026) (내보낸 시각 2026-10-27T07:47:49.305Z)
+ * 원본: 피그마 2UocI4QnNWt4WWg6w0cVn4 / 시안 찐 확정(1026) (내보낸 시각 2026-12-09T02:48:40.194Z)
  * 다시 만들기: scripts/figma/export-tokens.figma.js 실행 → design/figma-tokens.json 저장 → npm run tokens
  */
 
 :root {
   /* Atomic */
-  --color-navy-900: #1f2a44;
-  --color-navy-850: #26324f;
-  --color-navy-800: #2e3b66;
-  --color-navy-750: #36437a;
-  --color-navy-700: #3a4566;
-  --color-navy-600: #4a5675;
-  --color-navy-550: #56627e;
-  --color-navy-500: #5f6680;
-  --color-navy-450: #6e7891;
-  --color-navy-400: #7f88a3;
-  --color-navy-350: #8d97ae;
-  --color-navy-300: #a9b0c2;
-  --color-navy-200: #c9ceda;
-  --color-navy-150: #d3dae4;
-  --color-navy-100: #e6ebf2;
-  --color-navy-50: #eef1f4;
+  --color-navy-900: #a7c7e7;
+  --color-navy-850: #9dbfe2;
+  --color-navy-800: #93b7dd;
+  --color-navy-750: #89afd8;
+  --color-navy-700: #7fa7d3;
+  --color-navy-600: #6d96c6;
+  --color-navy-550: #5f88b9;
+  --color-navy-500: #537bac;
+  --color-navy-450: #486e9f;
+  --color-navy-400: #3e6292;
+  --color-navy-350: #8fb1d6;
+  --color-navy-300: #a5c1df;
+  --color-navy-200: #c9dbee;
+  --color-navy-150: #d7e4f2;
+  --color-navy-100: #e4edf7;
+  --color-navy-50: #f0f5fb;
   --color-gray-800: #4a4f5e;
   --color-gray-750: #5b5f6b;
   --color-gray-700: #5e6270;
@@ -114,7 +114,7 @@
   --color-yellow-900: #453912;
 
   /* Semantic */
-  --bg-canvas: var(--color-warm-100);
+  --bg-canvas: #f5f8fb;
   --bg-inverse: var(--color-navy-900);
   --bg-surface: var(--color-white);
   --bg-paper: var(--color-warm-50);
@@ -127,38 +127,38 @@
   --bg-inverse-raised: var(--color-navy-700);
   --bg-inverse-strong: var(--color-navy-600);
   --bg-inverse-accent: var(--color-navy-750);
-  --bg-inverse-glass: var(--color-alpha-white-12);
+  --bg-inverse-glass: #7fa7d38c;
   --bg-disabled: var(--color-cool-gray-400);
-  --bg-overlay: var(--color-alpha-navy-900-68);
+  --bg-overlay: #ffffffb8;
   --bg-overlay-subtle: var(--color-alpha-navy-900-8);
   --bg-danger: var(--color-red-600);
-  --text-primary: var(--color-navy-900);
+  --text-primary: #1e3550;
   --text-secondary: var(--color-gray-700);
   --text-tertiary: var(--color-gray-450);
   --text-placeholder: var(--color-gray-400);
   --text-warm-muted: var(--color-warm-500);
   --text-danger: var(--color-red-700);
-  --text-inverse: var(--color-white);
-  --text-inverse-secondary: var(--color-navy-200);
-  --text-inverse-tertiary: var(--color-navy-300);
-  --text-inverse-muted: var(--color-navy-400);
-  --text-inverse-disabled: var(--color-navy-550);
-  --text-inverse-subtle: var(--color-alpha-white-70);
-  --text-inverse-danger: var(--color-red-500);
+  --text-inverse: #1e3550;
+  --text-inverse-secondary: #33496a;
+  --text-inverse-tertiary: #435a7c;
+  --text-inverse-muted: #4f6688;
+  --text-inverse-disabled: #7389a8;
+  --text-inverse-subtle: #33496a;
+  --text-inverse-danger: #c62b27;
   --border-default: var(--color-warm-200);
   --border-strong: var(--color-warm-300);
-  --border-bold: var(--color-navy-900);
+  --border-bold: #1e3550;
   --border-danger: var(--color-red-700);
   --border-glass: var(--color-alpha-white-80);
-  --border-inverse: var(--color-navy-600);
-  --border-inverse-subtle: var(--color-alpha-white-14);
-  --icon-primary: var(--color-navy-900);
+  --border-inverse: #7fa7d3;
+  --border-inverse-subtle: #93b7dd;
+  --icon-primary: #1e3550;
   --icon-secondary: var(--color-gray-700);
   --icon-tertiary: var(--color-gray-450);
   --icon-danger: var(--color-red-700);
-  --icon-inverse: var(--color-white);
-  --icon-inverse-secondary: var(--color-navy-300);
-  --icon-inverse-muted: var(--color-navy-400);
+  --icon-inverse: #1e3550;
+  --icon-inverse-secondary: #435a7c;
+  --icon-inverse-muted: #4f6688;
   --accent-gold: var(--color-gold-400);
   --status-caffeine: var(--color-red-700);
   --status-safe: var(--color-green-500);

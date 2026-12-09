@@ -36,7 +36,7 @@
   - 변수 컬렉션: **Atomic**(색 107개, 계열별 100~900 + 기존 중간 단계, 투명도 색 `alpha/*`), **Semantic**(색 50개, Atomic 참조: `bg/*`, `text/*`, `border/*`, `icon/*`, `accent/gold`, `status/*`), **Layout**(`space/0~48`, `radius/2~30`, `radius/full`), **Typography**(`font/family`=Pretendard, `font/size/*`, `font/weight/*`)
   - 텍스트 스타일 40개: `Display/31 ExtraBold`, `Body/13 Regular` 형식. 줄 간격 150%, 자간 -2% (일부 `· 125%`, `· Auto` 변형)
   - 밝은 화면 배경 `bg/canvas`(#F4F2EF), 어두운 화면 배경 `bg/inverse`(#1F2A44) — 확정본 기본 모드 값
-  - **2026-12 메인 컬러 변경 (사용자 요청): 남색 → 파스텔 하늘색 `#A7C7E7`.** Atomic·Semantic에 모드 'A 파스텔 블루'를 추가(남색 계열 전체 + 글자 `#1E3550`, 밝은 배경 `#F5F8FB`, inverse 글자·아이콘을 진한 색으로). 기본 모드(확정본 남색)는 그대로, '최신 화면' 페이지만 이 모드 지정. 앱은 `export-tokens.figma.js`의 `APP_MODE`로 이 모드 값을 뽑음. 토스 내비게이션 바 글자색은 배경 밝기로 판단(`toss/bridge.ts`). 앱 아이콘·og-image·스토어 스크린샷은 아직 남색
+  - **2026-12 메인 컬러 변경 (사용자 요청): 남색 → 파스텔 하늘색 `#A7C7E7`.** Atomic·Semantic에 모드 'A 파스텔 블루'를 추가(남색 계열 전체 + 글자 `#1E3550`, 밝은 배경 `#F5F8FB`, inverse 글자·아이콘을 진한 색으로). 기본 모드(확정본 남색)는 그대로, '최신 화면' 페이지만 이 모드 지정. 앱은 `export-tokens.figma.js`의 `APP_MODE`로 이 모드 값을 뽑음. 토스 내비게이션 바 글자색은 배경 밝기로 판단(`toss/bridge.ts`). 앱 아이콘도 A4 파스텔로 교체, og-image·스토어 스크린샷은 아직 남색
   - 앱 기준 폭 375px. 상태바·홈 인디케이터는 구현하지 않는다.
 - 예전 와이어프레임 파일: `dqSkRlzGjxi2ecpUy1hHLV` (A/B 시안, 일러스트 페이지) — 참고용
 
@@ -81,7 +81,7 @@
 - 조건: 온보딩 완료 또는 첫 검색 후, 닫으면 7일간 안 띄움, 설치된 앱(standalone)에서는 안 띄움
 
 ## 사용자가 나중에 줄 것
-- 설치 팝업 디자인, 아이폰 안내 그림. **앱 아이콘·로고는 확정: 피그마 `AppIcon/A3 신분증 (확정)`(`129:1842`, 2026-11-04 A2의 시각 중심 보정: 카드 묶음 오른쪽 16·위 6. 이전 A2는 `77:1728`)** → SVG로 내보낸 `app/design/logo/app-icon.svg`를 `npm run app-icons`가 `public/icons/*`(PWA·토스 빌드 공통)와 `design/logo/toss-logo-600.png`(앱인토스 콘솔 앱 로고·다크모드 로고 600×600)로 만든다. 로고를 바꾸면 SVG만 다시 내보내고 스크립트를 다시 돌린다.
+- 설치 팝업 디자인, 아이폰 안내 그림. **앱 아이콘·로고는 2026-12부터 `AppIcon/A4 파스텔 (메인 #A7C7E7)`(`253:50`, A3를 복제해 'A 파스텔 블루' 모드 적용·ID 글자 진한 남색). 이전 확정본 `AppIcon/A3 신분증 (확정)`(`129:1842`, 2026-11-04 A2의 시각 중심 보정: 카드 묶음 오른쪽 16·위 6. 이전 A2는 `77:1728`)** → SVG로 내보낸 `app/design/logo/app-icon.svg`를 `npm run app-icons`가 `public/icons/*`(PWA·토스 빌드 공통)와 `design/logo/toss-logo-600.png`(앱인토스 콘솔 앱 로고·다크모드 로고 600×600)로 만든다. 로고를 바꾸면 SVG만 다시 내보내고 스크립트를 다시 돌린다.
 - Supabase 프로젝트 생성·키
 
 ## 개발 순서

@@ -34,9 +34,10 @@
   font-weight: var(--font-weight-semibold);
 }
 
+/* 2026-12 파스텔 컬러: 선택 칩 글자는 흰색 (사용자가 피그마 '최신 화면'에서 지정) */
 .on {
   background: var(--bg-inverse);
-  color: var(--text-inverse);
+  color: var(--color-white);
 }
 
 .on .label {

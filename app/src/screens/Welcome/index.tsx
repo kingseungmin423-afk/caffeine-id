@@ -37,7 +37,7 @@ export default function Welcome() {
   }, [])
 
   return (
-    <Screen theme="Dark" className={styles.screen}>
+    <Screen theme="Light" className={styles.screen}>
       <div className={styles.stage} ref={stage} aria-hidden>
         <div className={styles.back}>
           <IDCardBack 정보="숨김" />
@@ -55,7 +55,7 @@ export default function Welcome() {
       {/* 그래도 넘치면 버튼을 화면 아래에 붙여 스크롤 없이 누를 수 있게 */}
       <div className={styles.cta}>
         <Button
-          variant="White"
+          variant="Navy"
           onClick={() => {
             visits.finishOnboarding()
             navigate(paths.main, { replace: true })

@@ -59,10 +59,10 @@ export default function Result() {
     return same.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'ko')).slice(0, RELATED_COUNT)
   }, [items, item])
 
-  if (!items) return <Screen theme="Dark">{null}</Screen>
+  if (!items) return <Screen theme="Light">{null}</Screen>
   if (!item) {
     return (
-      <Screen theme="Dark" tab="조회" className={styles.screen}>
+      <Screen theme="Light" tab="조회" className={styles.screen}>
         <div className={styles.header}>
           <BackHeader theme="Dark" title={copy.result.title} onBack={back} />
         </div>
@@ -95,7 +95,7 @@ export default function Result() {
   const ratio = dailyRatio(item.mg)
 
   return (
-    <Screen theme="Dark" tab="조회" className={styles.screen} meta={copy.seo.item(item.name, mgLabel(item.mg), coffeeCups(item.mg))}>
+    <Screen theme="Light" tab="조회" className={styles.screen} meta={copy.seo.item(item.name, mgLabel(item.mg), coffeeCups(item.mg))}>
       <div className={styles.stage}>
         <div className={styles.header}>
           <BackHeader theme="Dark" title={copy.result.title} onBack={back} />

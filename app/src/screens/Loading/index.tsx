@@ -31,7 +31,7 @@ export default function Loading() {
   const current = Math.min(step, copy.loading.steps.length - 1)
 
   return (
-    <Screen theme="Dark" className={styles.screen}>
+    <Screen theme="Light" className={styles.screen}>
       <div className={styles.stage} aria-hidden>
         <div className={styles.lanyard}>
           <Lanyard theme="Dark" length="Short" />

@@ -27,7 +27,7 @@ export default function Estimate() {
   const similar = useMemo(() => (items ? similarItems(items, q) : []), [items, q])
 
   if (!q) return <Navigate to={paths.search()} replace />
-  if (!items) return <Screen theme="Dark">{null}</Screen>
+  if (!items) return <Screen theme="Light">{null}</Screen>
 
   const mgs = similar.map((s) => s.mg)
   const min = Math.min(...mgs)
@@ -40,7 +40,7 @@ export default function Estimate() {
   const pct = (mg: number) => copy.result.percent(dailyRatio(mg) * 100)
 
   return (
-    <Screen theme="Dark" tab="조회" className={styles.screen} meta={copy.seo.estimate(q)}>
+    <Screen theme="Light" tab="조회" className={styles.screen} meta={copy.seo.estimate(q)}>
       <div className={styles.stage}>
         <div className={styles.header}>
           <BackHeader theme="Dark" title={copy.estimate.title} onBack={back} />
@@ -78,7 +78,7 @@ export default function Estimate() {
         </>
       )}
       <div className={found ? styles.register : styles.registerAlone}>
-        <Button variant="White" onClick={() => navigate(paths.report(q))}>
+        <Button variant="Navy" onClick={() => navigate(paths.report(q))}>
           {copy.estimate.register}
         </Button>
       </div>

@@ -22,7 +22,7 @@
 /* 미조회: 점선 테두리가 레이아웃에 포함돼 안쪽 여백이 선 굵기만큼 늘어난다 */
 .미조회 {
   padding: calc(var(--space-8) + var(--m-relatedcard-stroke));
-  background: var(--bg-inverse-subtle);
+  background: var(--bg-paper); /* 2026-12 모든 화면이 밝은 배경이 되어 종이색 (피그마 최신 화면) */
 }
 
 .dashCard {

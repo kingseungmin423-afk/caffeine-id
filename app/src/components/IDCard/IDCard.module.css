@@ -99,7 +99,7 @@
 
 .검사중 .illustBox,
 .추정 .illustBox {
-  background: var(--bg-warm-subtle);
+  background: var(--idcard-skeleton-strong, var(--bg-warm-subtle));
 }
 
 .dashBox {
@@ -179,7 +179,7 @@
   white-space: nowrap;
 }
 
-/* 검사중 빈 칸 */
+/* 검사중 빈 칸. 01 온보딩·04 로딩은 하늘색 빈 칸(--idcard-skeleton-strong·soft, 피그마 최신 화면), 기본은 회색 */
 .skName,
 .skMeta,
 .skLabel,
@@ -193,31 +193,31 @@
 .skName {
   width: var(--m-idcard-info-skeleton-name-w);
   height: var(--m-idcard-info-skeleton-name-h);
-  background: var(--bg-warm-subtle);
+  background: var(--idcard-skeleton-strong, var(--bg-warm-subtle));
 }
 
 .skMeta {
   width: var(--m-idcard-info-meta-row-skeleton-meta-w);
   height: var(--m-idcard-info-meta-row-skeleton-meta-h);
-  background: var(--bg-warm-muted);
+  background: var(--idcard-skeleton-soft, var(--bg-warm-muted));
 }
 
 .skLabel {
   width: var(--m-idcard-stats-stat-1-skeleton-label-w);
   height: var(--m-idcard-stats-stat-1-skeleton-label-h);
-  background: var(--bg-warm-muted);
+  background: var(--idcard-skeleton-soft, var(--bg-warm-muted));
 }
 
 .skValue1 {
   width: var(--m-idcard-stats-stat-1-skeleton-value-w);
   height: var(--m-idcard-stats-stat-1-skeleton-value-h);
-  background: var(--bg-warm-subtle);
+  background: var(--idcard-skeleton-strong, var(--bg-warm-subtle));
 }
 
 .skValue2 {
   width: var(--m-idcard-stats-stat-2-skeleton-value-w);
   height: var(--m-idcard-stats-stat-2-skeleton-value-h);
-  background: var(--bg-warm-subtle);
+  background: var(--idcard-skeleton-strong, var(--bg-warm-subtle));
 }
 
 /* 도장: 피그마 회전 노드의 x·y는 회전한 왼쪽 위 꼭짓점 기준 */

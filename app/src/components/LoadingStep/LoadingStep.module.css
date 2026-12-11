@@ -12,12 +12,16 @@
   gap: var(--space-14);
 }
 
-/* 체크 원의 흰 바탕은 SVG에 들어 있고, 체크 표시만 currentColor */
+/* 체크 원 바탕은 icon/inverse(피그마 최신 화면: 진한 남색), 체크 표시는 currentColor */
 .check {
   flex: none;
   width: var(--m-loadingstep-label-group-icon-check-circle-w);
   height: var(--m-loadingstep-label-group-icon-check-circle-h);
   color: var(--color-navy-900);
+}
+
+.check path:first-child {
+  fill: var(--icon-inverse);
 }
 
 .status {

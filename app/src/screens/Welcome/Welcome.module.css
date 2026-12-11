@@ -36,6 +36,9 @@
   composes: stage-item from global;
   --x: var(--m-screen-welcome-idcard-x);
   --y: var(--m-screen-welcome-idcard-y);
+  /* 피그마 최신 화면: 카드 빈 칸은 하늘색 (04 로딩과 같음) */
+  --idcard-skeleton-strong: var(--bg-muted);
+  --idcard-skeleton-soft: var(--bg-subtle);
 }
 
 .headline {

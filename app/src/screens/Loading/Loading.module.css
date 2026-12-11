@@ -16,6 +16,9 @@
 
 .card {
   composes: stage-item from global;
+  /* 피그마 최신 화면: 검사 중 카드의 빈 칸은 하늘색 */
+  --idcard-skeleton-strong: var(--bg-muted);
+  --idcard-skeleton-soft: var(--bg-subtle);
   --x: var(--m-screen-loading-idcard-x);
   --y: var(--m-screen-loading-idcard-y);
 }
